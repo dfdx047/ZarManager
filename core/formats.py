@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Identificação de formatos por magic bytes.
 
 Porque é que isto existe: no core antigo era a extensão que decidia o fluxo,

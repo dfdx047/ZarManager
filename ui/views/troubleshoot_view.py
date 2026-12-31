@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Resolução de problemas.
 
 Era um QMessageBox com uma parede de texto para os três sistemas ao mesmo

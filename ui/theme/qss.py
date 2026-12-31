@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Gerador de QSS a partir dos tokens.
 
 Nota importante para quem mexer aqui: o QSS do Qt NÃO suporta `transition`

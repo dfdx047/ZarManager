@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Testes do leitor GOD/SVOD.
 
 Ver o aviso em god_builder.py sobre o alcance destes testes.

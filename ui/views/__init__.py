@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 from ui.views.about_view import AboutView
 from ui.views.settings_view import SettingsView
 from ui.views.troubleshoot_view import TroubleshootView

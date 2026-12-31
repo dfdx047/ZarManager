@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Janela principal: cabeçalho com pílulas + pilha de páginas."""
 
 from __future__ import annotations

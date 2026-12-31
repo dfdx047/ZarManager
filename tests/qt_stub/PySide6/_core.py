@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 class _AnyMeta(type):
     def __getattr__(cls, name):
         if name.startswith("__"):

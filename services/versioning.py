@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Comparação de versões.
 
 O código antigo comparava strings: `"1.10.0" > "1.9.0"` é False, por isso a

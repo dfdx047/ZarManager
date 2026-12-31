@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Extração de imagens XDVDFS (Xbox e Xbox 360) com o extract-xiso."""
 
 from __future__ import annotations

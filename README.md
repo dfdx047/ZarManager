@@ -149,6 +149,14 @@ python tests/test_ui_smoke.py    # imports, screen construction, locale keys
 
 Regenerate the interface sounds with `python tools/make_sfx.py`.
 
+## Como dar crédito · How to Credit
+
+If you fork, redistribute, or reuse code from ZarManager (subject to the non-commercial terms in [LICENSE](LICENSE)), keep [LICENSE](LICENSE) and [NOTICE](NOTICE) intact and credit:
+
+- **DFD (dfdx047)** — [https://github.com/dfdx047/ZarManager](https://github.com/dfdx047/ZarManager)
+
+Preserve all third-party engine and library credits listed in [NOTICE](NOTICE).
+
 ## 📜 License
 
 ZarManager is released under a **non-commercial license** — use, copy and

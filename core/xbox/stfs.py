@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Leitor de pacotes STFS (Xbox 360), em Python puro.
 
 STFS é o contentor usado por títulos Xbox Live Arcade, DLC, atualizações de

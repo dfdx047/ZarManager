@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Traduções.
 
 O core emite chaves e argumentos (ver core/events.py) e é aqui que se

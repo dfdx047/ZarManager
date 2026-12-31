@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Testes ponta a ponta do core, com motores falsos.
 
 Cobrem exactamente os bugs corrigidos na Fase 0: integridade do resultado,

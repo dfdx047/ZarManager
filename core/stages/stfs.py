@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Extração de pacotes STFS (XBLA, DLC, actualizações de título).
 
 Etapa nativa: não há binário a distribuir. As ferramentas que existem para

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Stub permissivo do PySide6.
 
 Não simula comportamento -- serve para importar e construir os módulos de UI

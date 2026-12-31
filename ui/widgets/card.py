@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Peças reutilizáveis: cartões, títulos e linhas de informação."""
 
 from __future__ import annotations

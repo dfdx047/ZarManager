@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Eventos tipados emitidos pelo core.
 
 O core não conhece idiomas. Em vez de строк prontas, emite uma chave de

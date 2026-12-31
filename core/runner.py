@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Execução de processos externos.
 
 Este módulo concentra TODAS as proteções de I/O e concorrência que existiam

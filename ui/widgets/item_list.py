@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Lista de itens com estado e progresso por linha.
 
 A lista antiga era um QListWidget de texto simples: o estado de cada ficheiro

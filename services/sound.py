@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Feedback sonoro da interface.
 
 Porquê QSoundEffect e não QAudioSink: o QSoundEffect existe precisamente para

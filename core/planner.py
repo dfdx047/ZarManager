@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Planeador incremental de pipelines.
 
 Em vez de uma sequência fixa de `if`, o planeador vê as etapas como um grafo
