@@ -1,0 +1,12 @@
+ZarManager
+Copyright (c) 2026 DFD (dfdx047)
+Repository: https://github.com/dfdx047/ZarManager
+
+ZarManager is licensed under the ZarManager License (non-commercial; see LICENSE).
+
+Third-Party Tools and Libraries:
+- PySide6 / Qt for Python (LGPL-3.0)
+- External CLI engines invoked by ZarManager (not authored by DFD (dfdx047)),
+  such as extract-xiso, xdvdfs, dolphin-tool, chdman, maxcso, and zarchive
+  tools, remain under their respective licenses as listed in README.md and the
+  in-app About view.

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Acesso às traduções a partir da UI."""
 
 from __future__ import annotations

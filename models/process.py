@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 from enum import Enum, auto
 from dataclasses import dataclass
 from pathlib import Path

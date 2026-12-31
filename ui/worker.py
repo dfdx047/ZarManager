@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Ponte entre o core (threads simples) e a UI (Qt).
 
 O core chama callbacks a partir das suas worker threads. Esta classe

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Construtor de pacotes STFS sintéticos, para os testes.
 
 O que este ficheiro prova e o que não prova:

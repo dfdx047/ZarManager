@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Logging da aplicação.
 
 O build GUI não tem consola (--windows-console-mode=disable), por isso um

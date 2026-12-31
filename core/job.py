@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Execução de um lote (job).
 
 Substitui o ZarManagerCore. Diferenças que interessam:

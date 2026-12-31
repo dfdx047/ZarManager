@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Núcleo do ZarManager: sem qualquer dependência de Qt.
 
 Isto é deliberado -- permite testar o pipeline inteiro sem interface, e é o

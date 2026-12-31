@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Diálogos.
 
 `ask_custom` passou a devolver a CHAVE da opção e não o texto do botão. Antes,

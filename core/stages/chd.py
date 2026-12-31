@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Conversão para CHD com o chdman (MAME).
 
 Roadmap: motor não distribuído, resolvido pelo PATH.

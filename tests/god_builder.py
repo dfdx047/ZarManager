@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Construtor de pacotes GOD sintéticos, para os testes.
 
 O que prova e o que não prova, tal como no stfs_builder:

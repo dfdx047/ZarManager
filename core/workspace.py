@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Área de trabalho e política de colisões.
 
 A área de trabalho fica DENTRO do diretório de destino (numa pasta oculta) e

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Leitor de Games on Demand (GOD / SVOD), em Python puro.
 
 Um GOD é um XDVDFS partido aos bocados: o cabeçalho fica num ficheiro sem

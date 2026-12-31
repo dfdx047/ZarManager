@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Onboarding em três passos.
 
 A tela antiga era uma coluna de botões com "Sistema / Escuro / Claro / Steam /

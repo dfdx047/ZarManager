@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Smoke test da UI sem Qt instalado.
 
 Importa todos os módulos e constrói todas as telas contra o stub em

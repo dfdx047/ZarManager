@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Conversão para RVZ (GameCube e Wii) com o DolphinTool.
 
 Roadmap: o motor não é distribuído em bin/. A etapa só entra no planeamento

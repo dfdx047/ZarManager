@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Resolução dos binários dos motores.
 
 Cada motor é declarado uma vez, com os nomes que tem em cada sistema e os

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Gera os efeitos sonoros da interface.
 
 Sons próprios, sintetizados: não há dependência externa nem questão de

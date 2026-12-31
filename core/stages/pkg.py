@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Extração de pacotes PKG (PlayStation 3 e PlayStation 4).
 
 EXPERIMENTAL -- ler antes de activar:

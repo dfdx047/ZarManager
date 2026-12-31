@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Tela principal de trabalho.
 
 Mudança estrutural face ao MainController antigo: havia quatro abas, cada uma

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 import platform
 from PySide6.QtGui import QPalette, QColor
 from PySide6.QtCore import Qt

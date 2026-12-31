@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Contrato das etapas (padrão Strategy + Registry).
 
 Cada motor externo é encapsulado numa Stage que declara o que consome, o que

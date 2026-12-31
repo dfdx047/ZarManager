@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Importar este pacote regista todas as etapas disponíveis."""
 
 from core.stages import archive, chd, god, pkg, rvz, stfs, xiso, zar  # noqa: F401

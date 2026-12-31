@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Listagem dos itens processáveis numa pasta de origem."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Tela Sobre."""
 
 from __future__ import annotations
@@ -13,7 +16,7 @@ from services.paths import resource_root
 from ui.widgets.card import Card, InfoRow, action_button
 from version import __version__
 
-GITHUB_URL = "https://github.com/dfdevx2/ZarManager"
+GITHUB_URL = "https://github.com/dfdx047/ZarManager"
 KOFI_URL = "https://ko-fi.com/dfdx047"
 LICENSE_NAME = "ZarManager Non-Commercial License"
 
@@ -81,7 +84,7 @@ class AboutView(QWidget):
 
         self.row_version = InfoRow("", f"v{__version__}")
         self.row_platform = InfoRow("", f"{platform.system()} {platform.machine()}")
-        self.row_dev = InfoRow("", "dfdevx2")
+        self.row_dev = InfoRow("", "DFD (dfdx047)")
         self.row_license = InfoRow("", LICENSE_NAME)
         for row in (self.row_version, self.row_platform, self.row_dev, self.row_license):
             card.add(row)

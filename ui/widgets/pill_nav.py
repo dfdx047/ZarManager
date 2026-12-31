@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Barra de navegação "pílula flutuante".
 
 Restrição que define toda a implementação: o QSS do Qt não tem `transition`

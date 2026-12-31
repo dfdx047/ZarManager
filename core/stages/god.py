@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Reconstrução de um Games on Demand na imagem XDVDFS que ele guarda.
 
 Etapa nativa, como a do STFS. O que sai daqui é um .iso, que o planeador
