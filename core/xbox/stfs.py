@@ -21,6 +21,7 @@ arkem. As duas concordam nos offsets do cabeçalho e da tabela de ficheiros.
 
 from __future__ import annotations
 
+import re
 import struct
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -214,7 +215,10 @@ class StfsPackage:
             if length == 0:
                 continue                      # entrada vazia
 
-            name = chunk[:length].decode("utf-8", errors="replace").rstrip("\x00")
+            # Split at the first NUL byte so embedded NUL padding inside
+            # quirky/corrupt STFS filename slots never leaks into Path.open().
+            raw_name = chunk[:length].split(b"\x00", 1)[0]
+            name = raw_name.decode("utf-8", errors="replace").strip()
             if not name:
                 continue
 
@@ -335,10 +339,14 @@ class StfsPackage:
 
     @staticmethod
     def _safe_target(root: Path, relative: str) -> Path:
-        """Impede que um nome como ../../x escreva fora do destino."""
-        parts = [part for part in relative.replace("\\", "/").split("/")
-                 if part not in ("", ".", "..")]
-        return root.joinpath(*parts) if parts else root / "sem_nome"
+        """Impede travessia de diretórios e caracteres inválidos no destino."""
+        cleaned_parts: list[str] = []
+        for raw in relative.replace("\\", "/").split("/"):
+            part = raw.split("\x00", 1)[0]
+            part = re.sub(r'[\x00-\x1f<>:"|?*]', "_", part).strip(" .")
+            if part not in ("", ".", ".."):
+                cleaned_parts.append(part)
+        return root.joinpath(*cleaned_parts) if cleaned_parts else root / "sem_nome"
 
 
 def is_stfs(path: Path) -> bool:

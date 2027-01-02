@@ -145,6 +145,17 @@ class StfsReaderTest(unittest.TestCase):
                 f"{caminho} saiu do destino",
             )
 
+    def test_nome_com_byte_nulo_ou_caracteres_invalidos_e_sanitizado(self):
+        """Issue #12: embedded NUL characters must not raise ValueError on open()."""
+        package = self.build([
+            ("game\x00garbage.bin", b"dados-nul"),
+            ("sub:dir/file?.dat", b"dados-win"),
+        ])
+        destino = self.extract(package)
+
+        self.assertEqual((destino / "game").read_bytes(), b"dados-nul")
+        self.assertEqual((destino / "sub_dir" / "file_.dat").read_bytes(), b"dados-win")
+
     # -------------------------------------------------------- comportamento
     def test_progresso_e_monotono_e_chega_a_um(self):
         package = self.build([

@@ -169,8 +169,14 @@ class JobRunner:
                             self.fatal = exc
                         self.token.cancel()
                     except Exception as exc:                    # pragma: no cover
-                        logger.exception("Falha inesperada no worker")
-                        self._emit("ev_item_failed", {"name": "?", "error": str(exc)}, Level.ERROR)
+                        failed_item = futures[future]
+                        logger.exception("Falha inesperada no worker (%s)", failed_item.name)
+                        self._emit(
+                            "ev_item_failed",
+                            {"name": failed_item.name, "error": str(exc)},
+                            Level.ERROR,
+                        )
+                        self._finish(failed_item.name, ItemState.FAILED)
         finally:
             self.workspace.cleanup()
 
@@ -284,11 +290,11 @@ class JobRunner:
             self._finish(name, ItemState.FAILED)
             raise
         except CoreError as exc:
-            self._emit(
-                "ev_item_failed",
-                {"name": name, "error": getattr(exc, "detail", "") or str(exc)},
-                Level.ERROR,
-            )
+            detail = getattr(exc, "detail", "")
+            if detail:
+                self._emit("ev_item_failed", {"name": name, "error": detail}, Level.ERROR)
+            else:
+                self._emit(exc.key, exc.args_dict, Level.ERROR)
             self._finish(name, ItemState.FAILED, error_key=exc.key, error_args=exc.args_dict)
         except OSError as exc:
             self._emit("ev_item_failed", {"name": name, "error": str(exc)}, Level.ERROR)

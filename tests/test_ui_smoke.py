@@ -132,7 +132,10 @@ class WidgetBuildTest(unittest.TestCase):
             window.retranslate()
 
     def test_sinais_do_job_atualizam_a_lista(self):
+        from unittest.mock import patch
+
         from core.events import Event, ItemState, ItemStatus, JobResult, Level, Progress
+        from ui.dialogs import DialogManager
         from ui.views.workspace_view import WorkspaceView
 
         view = WorkspaceView(self.cfg, self.t, self.sound)
@@ -140,7 +143,14 @@ class WidgetBuildTest(unittest.TestCase):
         view._on_progress(Progress(1, 4, 0.25))
         view._on_item(ItemStatus("X.zip", ItemState.RUNNING, "zar", 0.5, "compressing 50%"))
         view._on_item(ItemStatus("X.zip", ItemState.DONE))
-        view._on_finished(JobResult(completed=1, total=1))
+        view._on_item(ItemStatus(
+            "Long.iso",
+            ItemState.FAILED,
+            error_key="err_path_too_long",
+            error_args={"path": "C:\\x", "left": 50, "depth": 100, "limit": 260},
+        ))
+        with patch.object(DialogManager, "show_info"):
+            view._on_finished(JobResult(completed=1, total=1))
 
     @unittest.skipIf(USING_STUB, "the Qt stub does not simulate widget state")
     def test_pilula_repetida_volta_ao_workspace(self):

@@ -362,7 +362,12 @@ class WorkspaceView(QWidget):
         else:
             label = self.t(_STATE_KEY.get(status.state, "state_queued"))
 
-        subtitle = status.detail if status.detail else None
+        if status.detail:
+            subtitle = status.detail
+        elif status.error_key:
+            subtitle = self.t(status.error_key, **(status.error_args or {}))
+        else:
+            subtitle = None
         self.items.update_status(status.name, label, status.state, status.percent, subtitle)
 
     def _on_finished(self, result) -> None:
