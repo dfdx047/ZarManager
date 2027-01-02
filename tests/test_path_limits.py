@@ -85,6 +85,42 @@ class PathBudgetTest(unittest.TestCase):
         for language, table in locales.TRANSLATIONS.items():
             self.assertIn("err_path_too_long", table)
 
+    def test_workspace_avoids_duplicating_long_game_names(self) -> None:
+        """Issue #11 / #12: work_dir should stay compact so long titles fit Windows MAX_PATH."""
+        from core.workspace import JobWorkspace
+
+        tmp = Path(tempfile.mkdtemp(prefix="zar-ws-"))
+        ws = JobWorkspace(tmp, job_id="20261213-103312")
+        ws.prepare()
+
+        long_titles = [
+            "Dead or Alive 4 (USA, Europe) (En,Ja,Fr,De,Es,It,Zh,Ko) (Rev 1).zip",
+            "Test I - Game of the Year Edition (USA, Europe) (En,Zh,Ko,Pl,Cs,Hu).iso",
+        ]
+        dirs = [ws.item_dir(title) for title in long_titles]
+        self.assertEqual(len(set(dirs)), 2)
+
+        for title, work_dir in zip(long_titles, dirs):
+            # Item directory must stay short instead of repeating the game name.
+            self.assertLessEqual(len(work_dir.name), 8)
+            ctx = StageContext(
+                base_name=Path(title).stem,
+                work_dir=work_dir,
+                target_dir=tmp,
+                runner=None,
+                resolver=None,
+            )
+            leaf = ctx.temp_path("_xiso")
+            # Simulate a typical Windows target prefix (e.g. C:\Users\Player\Desktop\g\...)
+            simulated_win_path = (
+                r"C:\Users\Shadow\Desktop\g\.zarmanager-work\20261213-103312"
+                f"\\{work_dir.name}\\{leaf.name}"
+            )
+            self.assertTrue(
+                paths.fits(simulated_win_path, windows=True),
+                f"Expected path to fit Windows MAX_PATH budget: {simulated_win_path} ({len(simulated_win_path)})",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

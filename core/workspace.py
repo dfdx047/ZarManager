@@ -42,17 +42,24 @@ class JobWorkspace:
         self.root = self.target / WORK_DIR_NAME / self.job_id
         self._lock = threading.Lock()
         self._used: set[str] = set()
+        self._seq = 0
 
     def prepare(self) -> None:
         self.root.mkdir(parents=True, exist_ok=True)
 
     def item_dir(self, name: str) -> Path:
-        base = slugify(name)
+        """Cria um subdiretório curto e único por item dentro da área de trabalho.
+
+        Evita repetir o nome completo do jogo em duas pastas aninhadas
+        (`<item_dir>/<scratch>_xiso`), preservando margem contra o limite
+        MAX_PATH (260 caracteres) no Windows.
+        """
         with self._lock:
-            candidate, counter = base, 1
+            self._seq += 1
+            candidate = f"i{self._seq}"
             while candidate in self._used:
-                candidate = f"{base}_{counter}"
-                counter += 1
+                self._seq += 1
+                candidate = f"i{self._seq}"
             self._used.add(candidate)
         path = self.root / candidate
         path.mkdir(parents=True, exist_ok=True)
