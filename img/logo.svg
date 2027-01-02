@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Window body gradient -->
+    <linearGradient id="winBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#354557"/>
+      <stop offset="100%" stop-color="#222E3C"/>
+    </linearGradient>
+
+    <!-- Inner screen gradient -->
+    <radialGradient id="screenBg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#2E3E50"/>
+      <stop offset="100%" stop-color="#1E2936"/>
+    </radialGradient>
+
+    <!-- Silver bezel gradient -->
+    <linearGradient id="bezelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6ECF2"/>
+      <stop offset="50%" stop-color="#CFD8E2"/>
+      <stop offset="100%" stop-color="#B8C4D0"/>
+    </linearGradient>
+
+    <!-- Emblem green gradient -->
+    <radialGradient id="emblemGreen" cx="46%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2DB82D"/>
+      <stop offset="55%" stop-color="#1B8F1B"/>
+      <stop offset="100%" stop-color="#106B10"/>
+    </radialGradient>
+
+    <!-- Subtle drop shadow for window -->
+    <filter id="winShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+
+    <!-- Subtle shadow for green emblem -->
+    <filter id="emblemShadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+
+    <!-- Perfectly symmetric mask for the 4-segment Xbox sphere -->
+    <mask id="xboxCutout">
+      <rect x="0" y="0" width="1024" height="1024" fill="black"/>
+      <circle cx="512" cy="554" r="224" fill="white"/>
+      <!-- Left-to-right diagonal sweep (black cuts through the circle) -->
+      <path d="M 332,374 C 414,404 474,444 512,482 C 562,532 618,618 656,754 L 722,718 C 674,580 608,488 552,438 C 502,394 434,358 362,338 Z" fill="black"/>
+      <!-- Exact horizontal mirror (x -> 1024 - x) -->
+      <path d="M 692,374 C 610,404 550,444 512,482 C 462,532 406,618 368,754 L 302,718 C 350,580 416,488 472,438 C 522,394 590,358 662,338 Z" fill="black"/>
+    </mask>
+  </defs>
+
+  <!-- Outer desktop window frame (100% transparent outside rounded corners) -->
+  <g filter="url(#winShadow)">
+    <rect x="48" y="128" width="928" height="768" rx="54" ry="54" fill="url(#winBg)" stroke="#485B70" stroke-width="4"/>
+  </g>
+
+  <!-- Top bar subtle highlight line -->
+  <path d="M 102,130 L 922,130" stroke="#5D748D" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Window traffic-light controls -->
+  <circle cx="118" cy="192" r="24" fill="#F2564E" stroke="#C83E37" stroke-width="2.5"/>
+  <circle cx="190" cy="192" r="24" fill="#F8BD34" stroke="#CE961A" stroke-width="2.5"/>
+  <circle cx="262" cy="192" r="24" fill="#3CC152" stroke="#289A3B" stroke-width="2.5"/>
+
+  <!-- Clean, continuous, 100% symmetric inner silver frame -->
+  <rect x="82" y="246" width="860" height="616" rx="28" ry="28" fill="url(#bezelGrad)"/>
+
+  <!-- Inner viewport -->
+  <rect x="108" y="272" width="808" height="564" rx="18" ry="18" fill="url(#screenBg)" stroke="#18222D" stroke-width="3"/>
+
+  <!-- Centered 4-segment green sphere emblem -->
+  <g filter="url(#emblemShadow)">
+    <circle cx="512" cy="554" r="224" fill="url(#emblemGreen)" mask="url(#xboxCutout)"/>
+  </g>
+</svg>
