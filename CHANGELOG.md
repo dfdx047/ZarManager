@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2027-01-02
+
+### Added
+- **Full Spanish (`es`) localization:** added complete Spanish translations across all UI keys in `locales.py` and automatic system-language detection in the welcome flow (PR #6 by @ajnovillo).
+- **Windows `MAX_PATH` upfront budget check:** before extracting an XISO tree, ZarManager now verifies that the work prefix leaves sufficient character headroom under Windows' 260-character limit and raises a clear, localized `PathTooLong` error instead of failing mid-extraction with a bare exit code (PR #8 by @ajnovillo).
+- **Trilingual documentation:** added complete `README.md` (English), `README.pt-BR.md` (Portuguese - Brazil), and `README.es.md` (Spanish) with updated v1.4.0 interface screenshots, download count badge, and contributor credits.
+- **About screen contributor attribution:** added a dedicated Contributors row in the About view alongside project development and license details.
+
+### Fixed
+- **STFS multi-block file table extraction:** fixed reading the hash-table `next_block` field as big-endian instead of little-endian (`_u24_be`), resolving corrupted filenames, `ValueError: embedded null character`, and truncated entries on real multi-block XBLA/STFS packages (PR #3 by @ajnovillo; fixes #12).
+- **STFS filename sanitization:** stripped embedded NUL bytes and sanitized Windows-illegal filename characters before writing extracted STFS entries to disk (fixes #12).
+- **Wrapper folder resolution:** `JobRunner` now resolves `payload_path()` before constructing the initial `Artifact`, and `_xbox_container()` requires the container file to be the sole file in a wrapper folder — fixing `PermissionError` / `IsADirectoryError` on `<title_id>/<type>/<package>` wrappers and preventing extracted XBLA folders containing `AvatarAwards` from being misclassified as STFS containers (PR #4 by @ajnovillo).
+- **Long game names on Windows (`MAX_PATH`):** shortened intermediate scratch filenames in `StageContext.temp_path()` while keeping delivered output filenames intact (PR #9 by @ajnovillo), and replaced duplicate 60-character per-item work directory names in `JobWorkspace.item_dir()` with compact unique directories (`i1`, `i2`, ...) so deeply nested paths fit comfortably within Windows limits (fixes #11 and #12).
+- **Meaningful localized extraction errors:** `JobRunner` and `WorkspaceView` now surface localized `CoreError` messages (such as `err_path_too_long`) in both the log console and item list, and properly attribute unexpected worker errors to the affected item name (fixes #12).
+- **Active pill navigation from Settings/About/Help:** clicking the already-selected mode pill in `PillNav` now returns directly to the workspace instead of requiring a switch to another pill first (PR #5 by @ajnovillo).
+- **Fake engine test scripts line endings:** added `.gitattributes` pinning `tests/fake_bin/*` to LF so pipeline tests run cleanly on Linux/WSL regardless of `core.autocrlf` (PR #7 by @ajnovillo).
+- **Updater repository URL:** updated `RELEASE_API` and `RELEASE_PAGE` in `ui/update_dialog.py` from `dfdevx2/ZarManager` to `dfdx047/ZarManager`.
+
+### Changed
+- **Refreshed application icon and logo:** recreated `img/logo.svg`, `img/logo.png`, `img/icon.png` (1024x1024 transparent), and multi-resolution `img/icon.ico` cleanly as a symmetric vector graphic, eliminating the bottom-left border defect and opaque black corners.
+- **Updated UI screenshots:** replaced legacy v1.0.0 screenshots with current v1.4.0 interface captures and removed unused `img/prin4.png`.
+- **Expanded CI test suite:** CI now executes `test_stfs.py`, `test_god.py`, and `test_path_limits.py` alongside `test_pipeline.py` and `test_ui_smoke.py`.
+
+### Contributors
+- @ajnovillo (PRs #3, #4, #5, #6, #7, #8, #9)
+- @schmurtzm (Issues #10, #11)
+- @Immersion95 (Issue #12)
+
 ## [1.3.1] - 2026-10-01
 
 ### Fixed

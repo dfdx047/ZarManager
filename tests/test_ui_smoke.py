@@ -127,7 +127,7 @@ class WidgetBuildTest(unittest.TestCase):
         window = MainWindow(self.cfg, self.theme, self.sound)
         for index in range(len(Mode)):
             window._on_mode_changed(index)
-        for language in ("en", "pt-br"):
+        for language in ("en", "pt-br", "es"):
             self.cfg.set("language", language)
             window.retranslate()
 

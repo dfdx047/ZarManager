@@ -85,8 +85,15 @@ class AboutView(QWidget):
         self.row_version = InfoRow("", f"v{__version__}")
         self.row_platform = InfoRow("", f"{platform.system()} {platform.machine()}")
         self.row_dev = InfoRow("", "DFD (dfdx047)")
+        self.row_contributors = InfoRow("", "@ajnovillo")
         self.row_license = InfoRow("", LICENSE_NAME)
-        for row in (self.row_version, self.row_platform, self.row_dev, self.row_license):
+        for row in (
+            self.row_version,
+            self.row_platform,
+            self.row_dev,
+            self.row_contributors,
+            self.row_license,
+        ):
             card.add(row)
         return card
 
@@ -132,6 +139,7 @@ class AboutView(QWidget):
         self.row_version.set_label(self.t("about_version"))
         self.row_platform.set_label(self.t("about_platform"))
         self.row_dev.set_label(self.t("about_dev"))
+        self.row_contributors.set_label(self.t("about_contributors"))
         self.row_license.set_label(self.t("about_license"))
         self.lbl_engines.setText(self.t("about_engines"))
         self.lbl_engines_desc.setText(self.t("about_engines_desc"))

@@ -22,8 +22,8 @@ from services.updater_service import DownloadThread, UpdaterService, open_url
 from services.versioning import is_newer, normalize
 from ui.widgets.card import action_button
 
-RELEASE_API = "https://api.github.com/repos/dfdevx2/ZarManager/releases/latest"
-RELEASE_PAGE = "https://github.com/dfdevx2/ZarManager/releases/latest"
+RELEASE_API = "https://api.github.com/repos/dfdx047/ZarManager/releases/latest"
+RELEASE_PAGE = "https://github.com/dfdx047/ZarManager/releases/latest"
 
 
 class GitHubFetchThread(QThread):

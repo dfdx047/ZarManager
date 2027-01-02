@@ -24,7 +24,11 @@ jobs:
       # O core não importa Qt e a UI corre contra tests/qt_stub, por isso os
       # testes não precisam de PySide6 nem de servidor gráfico.
       - name: Core pipeline (motores falsos)
-        run: python tests/test_pipeline.py
+        run: |
+          python tests/test_pipeline.py
+          python tests/test_stfs.py
+          python tests/test_god.py
+          python tests/test_path_limits.py
 
       - name: UI smoke + locales
         run: python tests/test_ui_smoke.py
