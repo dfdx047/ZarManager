@@ -595,6 +595,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "err_elevation_required": "Windows bloqueó el motor {engine} por falta de privilegios.",
         "err_cancelled": "Operación cancelada.",
         "err_no_route": "No hay manera de convertir {source} en {target}.",
+        "err_path_too_long": "Ruta demasiado larga para Windows: {path}. Solo quedan {left} caracteres para los nombres internos y se necesitan {depth} (límite {limit}).",
 
         # ------------------------------------------------------------ configuración
         "set_title": "Configuración",

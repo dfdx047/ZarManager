@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """The Windows path limit is checked before anything is written.
 
 A stage that writes a tree cannot know in advance what the engine will write

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-ZarManager-NonCommercial
+# Copyright (c) 2026 DFD (dfdx047)
+
 """Path limits that matter when writing to disk.
 
 The 260-character limit is a Windows one (MAX_PATH). The engines the app launches
